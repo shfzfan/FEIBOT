@@ -1,37 +1,42 @@
-# FEIBOT
+<h1 align="center">FEIBOT</h1>
 
-FEIBOT is a six-axis robotic arm prototype built around carbon-fiber tube links, motorized joints, and custom machined-part designs. This repository contains the mechanical design, the robot's kinematic model, and MATLAB tools for visualizing joint motion and analyzing tool reach.
+<p align="center"><strong>Six-axis robotic arm</strong></p>
 
 <p align="center">
-  <img src="docs/images/feibot-assembly-isometric.png" width="48%" alt="Isometric CAD view of the FEIBOT robotic arm" />
-  <img src="docs/images/feibot-assembly-front.png" width="48%" alt="Front CAD view of the FEIBOT robotic arm" />
+  <a href="#specifications">Specifications</a> ·
+  <a href="#design-files">Design files</a> ·
+  <a href="#development-status">Development status</a>
 </p>
 
-*Current CAD design, shown in isometric and front views.*
+<p align="center">
+  <img src="docs/images/feibot-assembly-isometric.png" width="48%" alt="FEIBOT isometric view showing the carbon-fiber links, joints, and base" />
+  <img src="docs/images/feibot-assembly-front.png" width="48%" alt="FEIBOT front view showing the arm geometry and actuator layout" />
+</p>
 
-## Hardware
+<p align="center"><em>FEIBOT mechanical design in isometric and front views.</em></p>
 
-Parallel carbon-fiber tubes form the main arm links. Custom brackets connect the links to the joint actuators, and the base provides mounting space for the control electronics.
+FEIBOT combines parallel carbon-fiber tube links with custom actuator mounts in a six-joint arm. A Raspberry Pi 5 at the base serves as the host in the CAN-based control architecture.
 
-| Design parameter | FEIBOT |
+## Specifications
+
+| Parameter | Design specification |
 | --- | --- |
-| Degrees of freedom | 6 revolute joints |
-| Upper-arm span | 500 mm (J2 to J3) |
-| Main forearm span | 405 mm (J4 to J5) |
+| Joint configuration | 6 revolute joints |
+| Upper-arm span | 500 mm (J2–J3) |
+| Forearm span | 405 mm (J4–J5) |
 | Target payload | 1 kg |
-| Control architecture | Raspberry Pi 5 host with CAN communication to the joint actuators |
+| Host controller | Raspberry Pi 5 |
+| Joint communication | CAN |
 
-## Robot model and analysis
+## Design files
 
-The URDF describes the joint axes, offsets, travel limits, and tool frame. The MATLAB viewer lets visitors explore joint configurations and inspect the tool pose. The workspace script uses forward kinematics over 50,000 sampled configurations to estimate the tool's positional reach within the modeled joint limits.
-
-| Resource | Contents |
+| Resource | Description |
 | --- | --- |
-| [Mechanical CAD](ROBOT_CAD/) | Autodesk Inventor assembly, part files, drawings, and selected STEP models. |
-| [URDF](kinematics/urdf/feibot.urdf) | Six-axis kinematic model. |
-| [MATLAB joint viewer](kinematics/robot_viewer_ui.m) | Interactive joint controls and tool-pose visualization. |
-| [Workspace analysis](kinematics/feibot_workspace.m) | Sampled reachability point cloud and planar projections. |
+| [Mechanical CAD](ROBOT_CAD/) | Autodesk Inventor assembly, component drawings, and selected STEP models. |
+| [Robot model](kinematics/urdf/feibot.urdf) | URDF with joint axes, offsets, travel limits, and the tool frame. |
+| [Joint viewer](kinematics/feibot.m) | Interactive MATLAB viewer for adjusting joint angles and inspecting the resulting tool pose. |
+| [Workspace analysis](kinematics/feibot_workspace.m) | Forward-kinematics analysis that samples 50,000 joint configurations to map positional reach. |
 
-## Prototype status
+## Development status
 
-Physical assembly is in progress. Coordinated six-axis motion and the 1 kg payload target are pending hardware validation.
+Hardware assembly is underway. Coordinated six-axis motion and payload capacity are pending physical validation.
